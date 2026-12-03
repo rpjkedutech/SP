@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPJK Edutech - Professional Mobile Servicing Training Course</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #042f2c;
+            --accent: #f97316;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Fully Responsive Sticky Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(4, 47, 44, 0.98);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 1.5rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-logo {
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ccfbf1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile Menu Hamburger Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Split-Screen Hero Banner Section */
+        .hero-banner {
+            background: linear-gradient(135deg, #042f2c 0%, #0f766e 100%);
+            color: white;
+            padding: 6.5rem 1rem 3rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            color: #ccfbf1;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+
+        .hero-cta:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* Right-Side Photo Slideshow Card */
+        .hero-slideshow-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            height: 320px;
+            width: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 0.6rem;
+            background: rgba(4, 47, 44, 0.95);
+            font-size: 0.8rem;
+            color: #ccfbf1;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .slide-btn {
+            position: absolute;
+            top: 38%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .slide-btn:hover { background: rgba(0, 0, 0, 0.7); }
+        .slide-prev { left: 10px; }
+        .slide-next { right: 10px; }
+
+        .slide-dots {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .dot.active { background: var(--accent); }
+
+        /* Container Layout */
+        .container {
+            max-width: 1000px;
+            margin: -30px auto 40px auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: clamp(1.25rem, 3vw, 2.5rem);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 3vw, 1.8rem);
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Highlights Grid */
+        .highlights {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .highlights h3 {
+            color: #166534;
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+        }
+
+        .highlights ul {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .highlights li {
+            color: #15803d;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Interactive Accordion Modules */
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: box-shadow 0.2s;
+        }
+
+        .accordion-header {
+            background: #f8fafc;
+            padding: 1.1rem 1.25rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.3rem;
+            color: var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .accordion-item.active .accordion-header::after {
+            transform: rotate(45deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 250px;
+            padding: 1rem 1.25rem 1.25rem 1.25rem;
+        }
+
+        /* Tool Showcase Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .tool-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 4px solid var(--accent);
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .tool-card h3 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .info-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .info-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tool-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Inquiry & WhatsApp Section */
+        .whatsapp-section {
+            text-align: center;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .whatsapp-section h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-size: 1.4rem;
+        }
+
+        .whatsapp-section p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .batch-selector {
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            text-align: left;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .batch-selector label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .batch-selector select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            background: #f8fafc;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #25d366;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #20ba5a;
+            transform: scale(1.02);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            float: right;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            background: #ffffff;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive Media Queries for Mobile Devices */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero-text {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(4, 47, 44, 0.98);
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                padding: 1.5rem 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+            }
+            .nav-links.active {
+                max-height: 250px;
+            }
+            .hero-banner {
+                padding-top: 5.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fully Responsive Sticky Navigation Bar -->
+    <nav>
+        <a href="#" class="nav-logo">RPJK Edutech</a>
+        <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#curriculum" onclick="closeMenu()">Curriculum</a></li>
+            <li><a href="#tools" onclick="closeMenu()">Tools</a></li>
+            <li><a href="#inquiry" onclick="closeMenu()">Enroll / WhatsApp</a></li>
+        </ul>
+    </nav>
+
+    <!-- Split-Screen Hero Banner with Photo Slideshow -->
+    <header class="hero-banner">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="hero-badge">rpjk.co.in</span>
+                <h1>Master Professional Mobile Servicing Skills</h1>
+                <p>Hands-on practical hardware, display replacement, and software training designed for future technicians and entrepreneurs.</p>
+                <a href="#inquiry" class="hero-cta">Enquire via WhatsApp</a>
+            </div>
+
+            <!-- Right-Side Slideshow Card -->
+            <div class="hero-slideshow-card">
+                <!-- Slide 1 -->
+                <div class="hero-slide active">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Micro-Soldering">
+                    <div class="image-caption">Live Laboratory Bench Training & Micro-Soldering</div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="hero-slide">
+                    <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="Display & Touch Panel">
+                    <div class="image-caption">Display & Touch Panel Replacement Techniques</div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="hero-slide">
+                    <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=800&q=80" alt="Software Diagnostics">
+                    <div class="image-caption">Software Flashing & Diagnostic Workstations</div>
+                </div>
+
+                <!-- Slide Navigation Controls -->
+                <button class="slide-btn slide-prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="slide-btn slide-next" onclick="changeSlide(1)">&#10095;</button>
+
+                <!-- Dot Indicators -->
+                <div class="slide-dots">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content-card" id="curriculum">
+            <h2 class="section-title">Course Curriculum & Modules</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 750px; margin: 0 auto 2rem auto;">
+                Click any module below to explore step-by-step practical topics taught in our laboratory sessions.
+            </p>
+
+            <div class="highlights">
+                <h3>Key Program Highlights</h3>
+                <ul>
+                    <li>✓ 100% Practical Laboratory Training</li>
+                    <li>✓ Expert Technical Instructors</li>
+                    <li>✓ Business Setup & Tool Guidance</li>
+                    <li>✓ Official Course Completion Certificate</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Accordion Modules -->
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">1. Display & Touch Panel Replacement</div>
+                    <div class="accordion-body">
+                        Master safe heat separation, frame edge cleaning, OCA lamination, and touch screen testing techniques for Android and iPhone displays.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">2. Battery & Charging Port Service</div>
+                    <div class="accordion-body">
+                        Learn safe removal of swollen Li-ion cells, sub-board flex replacements, and charging voltage diagnostics using multimeters.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">3. Mic, Speaker & Camera Solutions</div>
+                    <div class="accordion-body">
+                        Quickly diagnose muffled audio, caller voice dropouts, blurry camera lenses, and swap front/rear camera modules.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">4. OS Flashing, Reset & Recovery</div>
+                    <div class="accordion-body">
+                        Execute clean factory resets, stock ROM flashing via Odin/Fastboot, and troubleshoot system boot loops and security locks.
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="tools">Professional Repair Tools Mastered</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Click the info icon (i) on any tool to view technical specifications.</p>
+            
+            <!-- Tool Showcase Grid -->
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-header">
+                            <h3>Hot Air Soldering Station</h3>
+                            <button class="info-btn" onclick="openModal('Hot Air Station', 'Used for micro-soldering, IC reballing, and softening rigid adhesives during screen disassembly at controlled temperatures (300°C - 350°C).')">i</button>
+                        </div>
+                        <p>Essential for component reflowing and delicate flex cable soldering.</p>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-header">
+                            <h3>Digital Multimeter</h3>
+                            <button class="info-btn" onclick="openModal('Digital Multimeter', 'Used in Diode mode and Continuity mode to test short circuits on V_BAT rails and measure battery voltage output.')">i</button>
+                        </div>
+                        <p>Precise testing for shorted circuits, trace continuity, and battery health.</p>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-header">
+                            <h3>Precision Screwdriver Kit</h3>
+                            <button class="info-btn" onclick="openModal('Precision Screwdriver Kit', 'Includes specialized bits like Pentalobe, Phillips #000, and Y000 designed to open micro-fasteners on smartphones safely.')">i</button>
+                        </div>
+                        <p>Specialized bits for iPhone and Android internal shielding screws.</p>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-header">
+                            <h3>OCA Heat Separation Plate</h3>
+                            <button class="info-btn" onclick="openModal('OCA Heat Separation Plate', 'Heats phone frames uniformly to 80°C to soften high-tack structural waterproof adhesives safely.')">i</button>
+                        </div>
+                        <p>Controlled thermal platform for safe glass and back cover removal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Direct Inquiry Section with Batch Selector -->
+            <div class="whatsapp-section" id="inquiry">
+                <h3>Ready to Start Your Training?</h3>
+                <p>Select your preferred batch format and chat instantly with our admissions team on WhatsApp.</p>
+                
+                <div class="batch-selector">
+                    <label for="batchSelect">Select Training Preference:</label>
+                    <select id="batchSelect">
+                        <option value="Standard Weekend Batch">Standard Weekend Batch</option>
+                        <option value="Weekday Intensive Practical Batch">Weekday Intensive Practical Batch</option>
+                        <option value="Fast-Track Crash Course">Fast-Track Crash Course</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <a href="#" id="whatsappLink" class="whatsapp-btn" target="_blank" onclick="updateWhatsAppLink()">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                        </svg>
+                        Enquire via WhatsApp (9980035483)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div class="modal-overlay" id="toolModal" onclick="closeModal(event)">
+        <div class="modal-card">
+            <h3 id="modalTitle">Tool Title</h3>
+            <p id="modalDesc">Tool description goes here.</p>
+            <button class="close-modal" onclick="closeModalBtn()">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <a href="https://rpjk.co.in">RPJK Edutech</a>. All rights reserved. | Official YouTube: <a href="https://www.youtube.com/@RPJKEdutech" target="_blank">RPJK Edutech</a></p>
+    </footer>
+
+    <script>
+        // Mobile Menu Drawer Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Hero Slideshow Logic
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.dot');
+        let slideInterval;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slideIndex = (n + slides.length) % slides.length;
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            showSlide(slideIndex + n);
+            resetTimer();
+        }
+
+        function currentSlide(n) {
+            showSlide(n);
+            resetTimer();
+        }
+
+        function autoSlide() {
+            showSlide(slideIndex + 1);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(autoSlide, 5000); // 5 seconds per slide
+        }
+
+        slideInterval = setInterval(autoSlide, 5000);
+
+        // Accordion Toggle
+        const headers = document.querySelectorAll('.accordion-header');
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Modal Functions
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('toolModal').classList.add('active');
+        }
+
+        function closeModalBtn() {
+            document.getElementById('toolModal').classList.remove('active');
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'toolModal') {
+                document.getElementById('toolModal').classList.remove('active');
+            }
+        }
+
+        // Dynamic WhatsApp Link Builder
+        function updateWhatsAppLink() {
+            const batch = document.getElementById('batchSelect').value;
+            const message = `Hi RPJK Edutech, I am interested in enrolling for the Mobile Servicing Training Course. My preferred format is: ${batch}. Please share fee structure and details.`;
+            const encoded = encodeURIComponent(message);
+            const link = `https://wa.me/919980035483?text=${encoded}`;
+            document.getElementById('whatsappLink').setAttribute('href', link);
+        }
+
+        window.onload = function() {
+            updateWhatsAppLink();
+        };
+        document.getElementById('batchSelect').addEventListener('change', updateWhatsAppLink);
+    </script>
+
+</body>
+</html>

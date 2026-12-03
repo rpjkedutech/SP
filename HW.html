@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Computer Hardware & IT Support | RPJK Edutech</title>
+  <style>
+    /* ==========================================
+       LIGHT THEME DESIGN SYSTEM & VARIABLES
+       ========================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-alt: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-hover: #cbd5e1;
+      
+      --brand-primary: #0284c7;
+      --brand-primary-hover: #0369a1;
+      --brand-accent: #0ea5e9;
+      --brand-light: #e0f2fe;
+      
+      --whatsapp-green: #25d366;
+      --whatsapp-dark: #128c7e;
+      
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    body {
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    /* Typography Utilities */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--brand-primary), #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+      letter-spacing: -0.025em;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      max-width: 680px;
+      margin: 0 auto 3rem auto;
+      padding: 0 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--brand-light);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      color: var(--brand-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp-green);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-alt);
+      border-color: var(--border-hover);
+    }
+
+    /* Navigation Header & Responsive Menu */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      padding: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--brand-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-primary);
+    }
+
+    .desktop-cta {
+      display: inline-flex;
+    }
+
+    /* Hamburger Toggle Button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-main);
+      padding: 6px;
+    }
+
+    /* Mobile Drawer Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 65px;
+      left: 0;
+      width: 100%;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateY(-120%);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bg-alt);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 40px 0;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 1rem 0;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 2.2rem auto;
+      padding: 0 10px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Key Stats Cards */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 45px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Modules Accordion Section */
+    .modules-section {
+      padding: 60px 0;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-item:hover {
+      border-color: var(--brand-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .accordion-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+    }
+
+    .module-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .module-icon-box {
+      width: 40px;
+      height: 40px;
+      background: var(--brand-light);
+      color: var(--brand-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-title {
+      font-size: clamp(0.98rem, 2vw, 1.12rem);
+      font-weight: 700;
+      color: var(--text-main);
+      overflow-wrap: break-word;
+    }
+
+    .accordion-arrow {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.3s ease;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .accordion-item.active .accordion-arrow {
+      transform: rotate(180deg);
+      color: var(--brand-primary);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+      padding: 0 20px;
+      background: var(--bg-alt);
+    }
+
+    .accordion-item.active .accordion-content {
+      padding: 20px;
+      max-height: 600px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .module-bullets {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-bullets li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .module-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--brand-primary);
+    }
+
+    /* Diagnostic Fault Finder Interactive Section */
+    .fault-section {
+      padding: 60px 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .fault-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .symptom-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .symptom-btn {
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .symptom-btn:hover {
+      background: var(--brand-light);
+      color: var(--brand-primary);
+    }
+
+    .symptom-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .workflow-box {
+      background: var(--bg-alt);
+      border-left: 4px solid var(--brand-primary);
+      padding: 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .workflow-box h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .workflow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .workflow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .step-number {
+      background: var(--brand-light);
+      color: var(--brand-primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Hands-On Lab Section */
+    .practical-section {
+      padding: 60px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .practical-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .practical-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--brand-primary);
+    }
+
+    .card-icon-lg {
+      width: 48px;
+      height: 48px;
+      background: var(--brand-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-primary);
+      margin-bottom: 16px;
+    }
+
+    .practical-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .practical-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* WhatsApp Call To Action Banner */
+    .cta-banner {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #0284c7 0%, #1e40af 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .cta-content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 10px;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .cta-content p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 50px 0 25px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-bottom: 35px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      text-decoration: none;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col a:hover {
+      color: var(--brand-accent);
+    }
+
+    .copyright {
+      border-top: 1px solid #1e293b;
+      padding-top: 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    /* Floating WhatsApp Button & Widget */
+    .whatsapp-float-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .whatsapp-popover {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      max-width: 260px;
+      transform: translateY(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .whatsapp-popover.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popover-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      color: var(--text-subtle);
+      cursor: pointer;
+    }
+
+    .whatsapp-btn-float {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--whatsapp-green);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      text-decoration: none;
+    }
+
+    .whatsapp-btn-float:hover {
+      transform: scale(1.08);
+      background: var(--whatsapp-dark);
+    }
+
+    /* Media Query Breakpoints */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .desktop-cta { display: none; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <line x1="9" y1="1" x2="9" y2="4"></line>
+            <line x1="15" y1="1" x2="15" y2="4"></line>
+            <line x1="9" y1="20" x2="9" y2="23"></line>
+            <line x1="15" y1="20" x2="15" y2="23"></line>
+            <line x1="20" y1="9" x2="23" y2="9"></line>
+            <line x1="20" y1="15" x2="23" y2="15"></line>
+            <line x1="1" y1="9" x2="4" y2="9"></line>
+            <line x1="1" y1="15" x2="4" y2="15"></line>
+          </svg>
+        </div>
+        <span>RPJK <span style="color: var(--brand-primary);">Edutech</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#syllabus" onclick="sfx.playClick()">Course Modules</a></li>
+        <li><a href="#fault-finder" onclick="sfx.playClick()">Diagnostic Finder</a></li>
+        <li><a href="#practical" onclick="sfx.playClick()">Practical Training</a></li>
+        <li><a href="#contact" onclick="sfx.playClick()">Contact</a></li>
+      </ul>
+
+      <div class="desktop-cta">
+        <a href="https://wa.me/919980035483?text=Hello%20RPJK%20Edutech%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Master%20Computer%20Hardware%20%26%20IT%20Support%20training%20program.%20Please%20provide%20more%20details." target="_blank" class="btn btn-whatsapp" onclick="sfx.playClick()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          WhatsApp Inquiry
+        </a>
+      </div>
+
+      <!-- Hamburger Button for Mobile -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#syllabus" onclick="toggleMobileMenu(); sfx.playClick();">Course Modules</a>
+      <a href="#fault-finder" onclick="toggleMobileMenu(); sfx.playClick();">Diagnostic Finder</a>
+      <a href="#practical" onclick="toggleMobileMenu(); sfx.playClick();">Practical Training</a>
+      <a href="#contact" onclick="toggleMobileMenu(); sfx.playClick();">Contact Details</a>
+      <a href="https://wa.me/919980035483?text=Hello%20RPJK%20Edutech%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Master%20Computer%20Hardware%20%26%20IT%20Support%20training%20program.%20Please%20provide%20more%20details." target="_blank" class="btn btn-whatsapp" style="margin-top: 8px;" onclick="sfx.playClick()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+        WhatsApp Inquiry
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">
+        <span>🚀 Job-Oriented Technical Training</span>
+      </div>
+      <h1>Master Computer Hardware & <br><span class="gradient-text">IT Support Engineering</span></h1>
+      <p>Empowering job seekers, freshers, and tech enthusiasts with hands-on computer assembly, chip-level component diagnostics, and IT service center management skills.</p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/919980035483?text=Hello%20RPJK%20Edutech%2C%20I%20want%20to%20know%20about%20upcoming%20batch%20schedules%20and%20fees." target="_blank" class="btn btn-whatsapp" onclick="sfx.playClick()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          Enroll via WhatsApp
+        </a>
+        <a href="#syllabus" class="btn btn-secondary" onclick="sfx.playClick()">
+          Explore Curriculum
+        </a>
+      </div>
+
+      <!-- Quick Highlights Grid -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number">7</span>
+          <span class="stat-label">Comprehensive Modules</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Hands-On Training</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Top 5</span>
+          <span class="stat-label">Repair Shop Workflows</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">3-Part</span>
+          <span class="stat-label">Pricing Business Model</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Syllabus / Course Modules Section -->
+  <section class="modules-section" id="syllabus">
+    <div class="container">
+      <div class="badge" style="display: table; margin: 0 auto 1rem auto;">📚 Structured Learning Path</div>
+      <h2 class="section-title">7 Comprehensive Modules</h2>
+      <p class="section-subtitle">Bridging the gap between academic theory and real-world hardware repair shop expertise.</p>
+
+      <div class="accordion" id="modulesAccordion">
+
+        <!-- Module 1 -->
+        <div class="accordion-item active">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 01</span>
+                <div class="module-title">Processor (CPU) Architecture & Evolution</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Master Intel Core tiers (i3, i5, i7, i9) and laptop processor series (U, P, H).</li>
+              <li>Understand Power Limits (PL1/PL2), thermal throttling mechanics, and clock speeds.</li>
+              <li>CPU architectural evolution from Pentium 1–4 to modern performance and efficiency multi-core chips.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="6" y2="12"></line><line x1="10" y1="12" x2="10" y2="12"></line></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 02</span>
+                <div class="module-title">RAM & High-Speed Storage Technologies</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Compare DDR3, DDR4, and DDR5 memory technologies (pin layouts, voltages, bus speeds).</li>
+              <li>Learn Single-Channel vs. Dual-Channel setup rules for maximum gaming and workload speed.</li>
+              <li>Master storage types: HDDs, 2.5" SATA SSDs, and NVMe M.2 PCIe high-speed SSDs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 03</span>
+                <div class="module-title">Graphics Cards, Cooling & Airflow Dynamics</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Differentiate between Integrated (iGPU) vs. Dedicated Discrete Graphics Cards (GPUs).</li>
+              <li>Understand Air Cooling vs. AIO Liquid Cooling mechanics and thermal paste application.</li>
+              <li>Master cabinet airflow dynamics and positive air pressure rules to prevent dust accumulation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 04</span>
+                <div class="module-title">Step-by-Step Desktop PC Assembly</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Perform out-of-case motherboard preparation and anti-static (ESD) safety protocols.</li>
+              <li>Install CPUs, CPU coolers, M.2 SSDs, RAM sticks, and Power Supply Units (PSUs).</li>
+              <li>Connect front-panel headers (JFP1), main 24-pin power cables, and discrete graphics cards.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 05</span>
+                <div class="module-title">Hardware Troubleshooting & Diagnostics</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Decode POST (Power-On Self-Test) codes, motherboard beep signals, and debug LEDs.</li>
+              <li>Master step-by-step diagnostic workflows for the Top 5 repair shop fault scenarios.</li>
+              <li>Perform process-of-elimination testing using paperclips, digital multimeters, and test benches.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 6 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 06</span>
+                <div class="module-title">BIOS/UEFI & Operating System Deployment</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Configure BIOS settings, boot priority order, and security profiles (Secure Boot, TPM 2.0).</li>
+              <li>Create bootable Windows USB installation media using Microsoft Creation Tool and Rufus.</li>
+              <li>Perform clean Windows OS installations, disk partition layouts, and driver updates.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 7 -->
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="module-meta">
+              <div class="module-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-primary); font-family: var(--font-mono);">MODULE 07</span>
+                <div class="module-title">IT Repair Shop Management & Business Skills</div>
+              </div>
+            </div>
+            <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <ul class="module-bullets">
+              <li>Implement professional job intake sheets and pre-repair physical damage checks.</li>
+              <li>Master the 3-Part Repair Pricing Formula: (Parts + Labor + Diagnostic Fees).</li>
+              <li>Communicate technical findings clearly to non-tech customers and establish service warranties.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Diagnostic Fault Finder (Module 5 Feature) -->
+  <section class="fault-section" id="fault-finder">
+    <div class="container">
+      <div class="badge" style="display: table; margin: 0 auto 1rem auto;">🔬 Interactive Lab Diagnostic Finder</div>
+      <h2 class="section-title">Top 5 Repair Shop Fault Scenarios</h2>
+      <p class="section-subtitle">Select a common hardware fault below to view the exact step-by-step diagnostic workflow taught in our labs.</p>
+
+      <div class="fault-card">
+        <div class="symptom-selector" id="symptomSelector">
+          <!-- Dynamically Rendered Symptom Buttons -->
+        </div>
+
+        <div class="workflow-box" id="workflowDisplay">
+          <!-- Dynamically Displayed Workflow Steps -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hands-On Practical Exposure Section -->
+  <section class="practical-section" id="practical">
+    <div class="container">
+      <div class="badge" style="display: table; margin: 0 auto 1rem auto;">⚙️ 100% Practical Training</div>
+      <h2 class="section-title">Real Repair Center Experience</h2>
+      <p class="section-subtitle">Theory is always paired with direct physical action in our fully equipped hardware lab.</p>
+
+      <div class="grid-3">
+        <div class="practical-card">
+          <div class="card-icon-lg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          </div>
+          <h3>Professional Gear</h3>
+          <p>Get hands-on experience using Digital Multimeters, dedicated ATX PSU Testers, and PCI/PCIe POST diagnostic card readers.</p>
+        </div>
+
+        <div class="practical-card">
+          <div class="card-icon-lg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <h3>Teardowns & Custom Builds</h3>
+          <p>Perform repeated real-world PC teardowns, component identification, thermal repasting, and custom gaming PC cable routing.</p>
+        </div>
+
+        <div class="practical-card">
+          <div class="card-icon-lg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+          </div>
+          <h3>Fault Injection Exams</h3>
+          <p>Put your skills to the test with real-time diagnostic exams where instructors inject hardware faults for you to identify and fix.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner Section -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Become a Certified Hardware & IT Specialist?</h2>
+        <p>Connect with RPJK Edutech today on WhatsApp to get immediate details on batch schedules, fee structures, and enrollment discounts.</p>
+        <a href="https://wa.me/919980035483?text=Hello%20RPJK%20Edutech%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Master%20Computer%20Hardware%20%26%20IT%20Support%20training%20program.%20Please%20provide%20more%20details." target="_blank" class="btn btn-whatsapp" style="padding: 14px 32px; font-size: 1.05rem;" onclick="sfx.playClick()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          Chat on WhatsApp Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 style="display: flex; align-items: center; gap: 8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect></svg>
+            RPJK Edutech
+          </h4>
+          <p style="margin-top: 8px;">Empowering students with end-to-end hardware engineering, PC custom building, and professional IT support skills.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Contact Details</h4>
+          <p>📞 Phone: <a href="tel:9980035483" style="color: var(--brand-accent);">9980035483</a></p>
+          <p>💬 WhatsApp: <a href="https://wa.me/919980035483" target="_blank" style="color: var(--whatsapp-green);">+91 9980035483</a></p>
+          <p>🌐 Website: <a href="https://rpjk.co.in" target="_blank">rpjk.co.in</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Official Media Channel</h4>
+          <p>Watch hardware teardowns and practical tutorials on our YouTube Channel:</p>
+          <p style="margin-top: 8px;">
+            <a href="#" target="_blank" style="color: #ef4444; font-weight: 700;">▶ YouTube: RPJK Edutech</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> RPJK Edutech. All rights reserved. Master Computer Hardware & IT Support Course.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick-Chat Widget -->
+  <div class="whatsapp-float-widget">
+    <div class="whatsapp-popover active" id="waPopover">
+      <button class="popover-close" onclick="closePopover()">✕</button>
+      <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px; font-size: 0.92rem;">Have Questions?</div>
+      <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">Chat directly with RPJK Edutech counselors on WhatsApp!</div>
+      <a href="https://wa.me/919980035483?text=Hello%20RPJK%20Edutech%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Master%20Computer%20Hardware%20%26%20IT%20Support%20training%20program.%20Please%20provide%20more%20details." target="_blank" class="btn btn-whatsapp" style="width: 100%; padding: 8px 10px; font-size: 0.82rem;" onclick="sfx.playClick()">
+        Start Chat
+      </a>
+    </div>
+    
+    <a href="https://wa.me/919980035483?text=Hello%20RPJK%20Edutech%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Master%20Computer%20Hardware%20%26%20IT%20Support%20training%20program.%20Please%20provide%20more%20details." target="_blank" class="whatsapp-btn-float" aria-label="Chat on WhatsApp" onclick="sfx.playClick()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+    </a>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ==========================================
+       SYNTHESIZED WEB AUDIO API SOUND EFFECTS
+       ========================================== */
+    class SoundEffects {
+      constructor() {
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+      }
+
+      playClick() {
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.04);
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.04);
+      }
+    }
+
+    const sfx = new SoundEffects();
+
+    /* ==========================================
+       MOBILE NAVIGATION DRAWER CONTROLLER
+       ========================================== */
+    function toggleMobileMenu() {
+      sfx.playClick();
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+    }
+
+    /* ==========================================
+       ACCORDION CONTROLLER
+       ========================================== */
+    function toggleAccordion(headerElem) {
+      sfx.playClick();
+      const item = headerElem.parentElement;
+      const isActive = item.classList.contains('active');
+      
+      document.querySelectorAll('.accordion-item').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    /* ==========================================
+       FLOATING POPOVER WIDGET CONTROLLER
+       ========================================== */
+    function closePopover() {
+      sfx.playClick();
+      document.getElementById('waPopover').classList.remove('active');
+    }
+
+    /* ==========================================
+       INTERACTIVE DIAGNOSTIC FAULT FINDER
+       ========================================== */
+    const faultScenarios = [
+      {
+        id: "no-display",
+        title: "1. No Display Output (Fans Spinning)",
+        steps: [
+          "Check RAM: Remove sticks, clean golden contacts using a soft pencil eraser, and reinstall in Dual-Channel slots.",
+          "Verify Monitor Cable & GPU Output: Ensure display cable is plugged into the dedicated GPU port rather than motherboard iGPU port.",
+          "Check Diagnostic Beep/Debug LEDs: Observe CPU/DRAM debug LED indicator light on motherboard."
+        ]
+      },
+      {
+        id: "boot-loop",
+        title: "2. Infinite Boot Loops",
+        steps: [
+          "Clear CMOS / Reset BIOS: Remove CR2032 coin cell battery for 5 minutes or short CLR_CMOS pins.",
+          "Inspect Thermal Paste & Cooler: Verify CPU cooler contact to prevent immediate thermal shutdown.",
+          "Test with Single RAM Stick: Isolate corrupt memory module."
+        ]
+      },
+      {
+        id: "bsod",
+        title: "3. Random Freezes & BSOD",
+        steps: [
+          "Run MemTest86 diagnostic tool to detect faulty DRAM sectors.",
+          "Check NVMe SSD health & S.M.A.R.T attributes using CrystalDiskInfo.",
+          "Stress test CPU power limit (PL1/PL2) under heavy synthetic benchmark."
+        ]
+      },
+      {
+        id: "unrecognized-drive",
+        title: "4. Unrecognized Hard Drives / SSDs",
+        steps: [
+          "Check BIOS Storage Configuration (AHCI Mode vs RAID).",
+          "Inspect SATA power and data cables or reseat M.2 PCIe slot.",
+          "Initialize disk partitions using Windows Disk Management utility."
+        ]
+      },
+      {
+        id: "dead-pc",
+        title: "5. Complete Power Failure (Dead PC)",
+        steps: [
+          "Perform ATX PSU Paperclip Test: Short Green PS_ON wire to Black Ground wire to verify fan operation.",
+          "Inspect motherboard Front Panel Header (JFP1) power switch connector.",
+          "Measure +12V, +5V, and +3.3V rail outputs using a Digital Multimeter."
+        ]
+      }
+    ];
+
+    function renderFaultFinder() {
+      const container = document.getElementById('symptomSelector');
+      
+      container.innerHTML = '';
+      
+      faultScenarios.forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `symptom-btn ${idx === 0 ? 'active' : ''}`;
+        btn.textContent = sc.title.split('.')[1].trim();
+        btn.onclick = () => {
+          sfx.playClick();
+          document.querySelectorAll('.symptom-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          displayWorkflow(sc);
+        };
+        container.appendChild(btn);
+      });
+
+      // Default display first item
+      displayWorkflow(faultScenarios[0]);
+    }
+
+    function displayWorkflow(scenario) {
+      const workflowBox = document.getElementById('workflowDisplay');
+      workflowBox.innerHTML = `
+        <h4>Fault Scenario: ${scenario.title}</h4>
+        <div class="workflow-steps">
+          ${scenario.steps.map((step, i) => `
+            <div class="workflow-step">
+              <span class="step-number">Step ${i+1}</span>
+              <span>${step}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Initialize Fault Finder on Page Load
+    renderFaultFinder();
+  </script>
+</body>
+</html>
